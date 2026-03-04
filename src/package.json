@@ -1,0 +1,27 @@
+{
+  "name": "env-lock",
+  "version": "0.1.0",
+  "description": "Encrypt .env files before committing to git. Never commit secrets again.",
+  "main": "index.js",
+  "bin": {
+    "env-lock": "./index.js"
+  },
+  "scripts": {
+    "encrypt": "node index.js encrypt -i .env -p PASSWORD -o .env.locked",
+    "decrypt": "node index.js decrypt -i .env.locked -p PASSWORD -o .env",
+    "verify": "node index.js verify -i .env.locked",
+    "list": "node index.js list"
+  },
+  "keywords": [
+    "env",
+    "git",
+    "security",
+    "encryption",
+    "cli"
+  ],
+  "author": "GAMBLEG",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0"
+  }
+}
